@@ -1,0 +1,32 @@
+{
+  "especie": {
+    "nome_comum": "EXEMPLO - nome comum da especie",
+    "nome_cientifico": "EXEMPLO Nome scientifico"
+  },
+  "petrecho": "linha_e_anzol",
+  "embarcacao": {
+    "tipo": "sem_embarcacao",
+    "identificacao": "EXEMPLO - sem embarcacao",
+    "municipio_registro": "EXEMPLO - municipio"
+  },
+  "porto": {
+    "nome": "EXEMPLO - ponto de desembarque",
+    "municipio": "EXEMPLO - municipio",
+    "uf": "SP"
+  },
+  "data": {
+    "desembarque": "2026-01-01T06:00:00-03:00"
+  },
+  "responsavel": {
+    "nome": "EXEMPLO - nome ficticio",
+    "funcao": "pescador"
+  },
+  "captura": [
+    {
+      "especie_nome_comum": "EXEMPLO - nome comum da especie",
+      "quantidade": 1,
+      "unidade": "kg"
+    }
+  ],
+  "observacoes": "Registro de exemplo com valores ficticios. Nao corresponde a nenhuma captura real."
+}
