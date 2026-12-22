@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/a3ecossistema/rastreabilidade-pescado-artesanal/main/schema/pescado-rastreabilidade.schema.json",
+  "title": "Registro de origem de pescado artesanal",
+  "description": "Campos mínimos para registrar a origem de um lote de pescado artesanal. Esquema descritivo, derivado de exigências já praticadas na cadeia. Não é norma nem certificação.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["especie", "petrecho", "embarcacao", "porto", "data", "responsavel"],
+  "properties": {
+    "especie": {
+      "type": "object",
+      "description": "Espécie declarada. O nome comum é obrigatório; o científico entra quando conhecido.",
+      "additionalProperties": false,
+      "required": ["nome_comum"],
+      "properties": {
+        "nome_comum": { "type": "string", "minLength": 2, "description": "Nome usado na região, como o pescador e o comprador o chamam." },
+        "nome_cientifico": { "type": "string", "minLength": 3, "description": "Nome científico, quando conhecido. Ausente é aceitável." }
+      }
+    },
+    "petrecho": {
+      "type": "string",
+      "description": "Arte de pesca empregada.",
+      "enum": ["rede_de_espera", "rede_de_cerco", "tarrafa", "linha_e_anzol", "espinhel", "covo", "armadilha", "coleta_manual", "outro"]
+    },
+    "embarcacao": {
+      "type": "object",
+      "description": "Embarcação que realizou a captura. Para captura sem embarcação, use tipo 'sem_embarcacao' e informe o ponto de saída no campo porto.",
+      "additionalProperties": false,
+      "required": ["tipo", "identificacao", "municipio_registro"],
+      "properties": {
+        "tipo": { "type": "string", "enum": ["embarcacao_motorizada", "embarcacao_a_remo", "sem_embarcacao"] },
+        "identificacao": { "type": "string", "minLength": 1, "description": "Nome ou número de registro da embarcação, como consta na licença." },
+        "municipio_registro": { "type": "string", "minLength": 2, "description": "Município de registro da embarcação." }
+      }
+    },
+    "porto": {
+      "type": "object",
+      "description": "Local de desembarque.",
+      "additionalProperties": false,
+      "required": ["nome", "municipio", "uf"],
+      "properties": {
+        "nome": { "type": "string", "minLength": 2, "description": "Nome do porto, cais ou ponto de desembarque." },
+        "municipio": { "type": "string", "minLength": 2 },
+        "uf": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "Sigla da unidade da federação, duas letras maiúsculas." }
+      }
+    },
+    "data": {
+      "type": "object",
+      "description": "Data e hora do desembarque.",
+      "additionalProperties": false,
+      "required": ["desembarque"],
+      "properties": {
+        "desembarque": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 com fuso, por exemplo 2026-12-21T05:40:00-03:00."
+        }
+      }
+    },
+    "responsavel": {
+      "type": "object",
+      "description": "Quem declara o registro.",
+      "additionalProperties": false,
+      "required": ["nome", "funcao"],
+      "properties": {
+        "nome": { "type": "string", "minLength": 2 },
+        "funcao": {
+          "type": "string",
+          "enum": ["pescador", "mestre_de_embarcacao", "responsavel_pelo_desembarque", "tecnico_de_campo", "outro"]
+        },
+        "contato": { "type": "string", "description": "Telefone ou e-mail de contato, quando o registro circular fora da comunidade." }
+      }
+    },
+    "captura": {
+      "type": "array",
+      "description": "Quantidade declarada por espécie.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["especie_nome_comum", "quantidade", "unidade"],
+        "properties": {
+          "especie_nome_comum": { "type": "string", "minLength": 2 },
+          "quantidade": { "type": "number", "exclusiveMinimum": 0 },
+          "unidade": { "type": "string", "enum": ["kg", "unidade", "caixa", "duzia"] }
+        }
+      }
+    },
+    "observacoes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Condições que afetam a origem: gelo, tempo de mar, avaria, devolução de fauna acompanhante."
+    }
+  }
+}
